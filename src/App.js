@@ -1,25 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route, Navigate } from "react-router-dom";
+import Header from "./components/Header";
+import AddressesPage from "./pages/AddressesPage";
+import AddressFormPage from "./pages/AddressFormPage";
+import { AddressBookProvider } from "./context/AddressBook";
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AddressBookProvider>
+      <div className="wrap">
+        <Header />
+        <Routes>
+          <Route path="/" element={<Navigate to="/addresses" replace />} />
+          <Route path="/addresses" element={<AddressesPage />} />
+          <Route path="/form" element={<AddressFormPage />} />
+          <Route path="/form/:id" element={<AddressFormPage />} />
+        </Routes>
+      </div>
+    </AddressBookProvider>
   );
 }
-
-export default App;
